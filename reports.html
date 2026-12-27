@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Reports</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet" href="css/reports.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo"><img src="images/logo.png" alt="AI Study Assistant"><span>Study Assistant</span></div>
+
+<ul>
+
+<li><a href="dashboard.html">Dashboard</a></li>
+
+<li><a href="chat-history.html">AI Chat History</a></li>
+
+<li><a href="pyq-history.html">PYQ Analyzer History</a></li>
+
+<li class="active"><a href="reports.html">Reports</a></li>
+
+<li><a href="profile.html">Profile</a></li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<h1>Analytics Dashboard</h1>
+
+<div class="summary-cards" aria-label="Topic analysis summary">
+  <div class="summary-card">
+    <span class="summary-label">Total Questions</span>
+    <strong id="totalQuestions">0</strong>
+  </div>
+  <div class="summary-card">
+    <span class="summary-label">Unique Topics</span>
+    <strong id="uniqueTopics">0</strong>
+  </div>
+  <div class="summary-card">
+    <span class="summary-label">Most Frequent Topic</span>
+    <strong id="mostFrequentTopic">-</strong>
+  </div>
+</div>
+
+<section class="csv-analyzer" aria-labelledby="csvAnalyzerTitle">
+<div>
+<p class="eyebrow">CSV ANALYZER</p>
+<h2 id="csvAnalyzerTitle">Build graphs from your PYQ data</h2>
+<p class="csv-status" id="csvStatus">Upload the CSV exported from PYQ Analysis.</p>
+</div>
+<label class="csv-upload">
+<span>Upload CSV</span>
+<input id="csvUpload" type="file" accept=".csv,text/csv">
+</label>
+<div class="graph-options" id="graphOptions" hidden>
+<span class="option-label">Choose graph type</span>
+<select id="chartType" aria-label="Chart type selector">
+  <option value="all" selected>All</option>
+  <option value="bar">Bar graph</option>
+  <option value="pie">Pie chart</option>
+  <option value="point">Scatter plot</option>
+  <option value="line">Line graph</option>
+</select>
+<label class="top-n-control">
+  <span>Top N</span>
+  <select id="topNFilter">
+    <option value="10">10</option>
+    <option value="15">15</option>
+    <option value="20">20</option>
+    <option value="all" selected>All</option>
+  </select>
+</label>
+<label class="top-n-control">
+  <span>Line graph topics</span>
+  <select id="lineTopicSelector" multiple size="5" aria-label="Topic selector for the line graph"></select>
+</label>
+<div class="action-buttons">
+  <button id="generateGraphs" type="button">Refresh charts</button>
+  <button id="downloadProcessedCsv" type="button" class="secondary-button">Download processed CSV</button>
+  <button id="downloadFrequencyCsv" type="button" class="secondary-button">Download topic frequency CSV</button>
+</div>
+</div>
+</section>
+
+<div class="charts" id="charts">
+  <div class="chart chart-large">
+    <div class="chart-header">
+      <h3>Bar Graph</h3>
+      <button type="button" class="export-button" data-export="bar">Export PNG</button>
+    </div>
+    <canvas id="barChart"></canvas>
+  </div>
+
+  <div class="chart chart-large">
+    <div class="chart-header">
+      <h3>Pie Chart</h3>
+      <button type="button" class="export-button" data-export="pie">Export PNG</button>
+    </div>
+    <canvas id="pieChart"></canvas>
+  </div>
+
+  <div class="chart chart-large">
+    <div class="chart-header">
+      <h3>Scatter Plot</h3>
+      <button type="button" class="export-button" data-export="point">Export PNG</button>
+    </div>
+    <canvas id="scatterChart"></canvas>
+  </div>
+
+  <div class="chart chart-large">
+    <div class="chart-header">
+      <h3>Line Graph</h3>
+      <button type="button" class="export-button" data-export="line">Export PNG</button>
+    </div>
+    <canvas id="lineChart"></canvas>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/reports.js"></script>
+
+</body>
+
+</html>

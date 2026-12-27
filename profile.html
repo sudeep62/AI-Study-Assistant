@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your AI Study Assistant student profile.">
+    <title>My Profile - AI Study Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="logo" href="dashboard.html">
+            <img src="images/logo.png" alt="">
+            <span>Study Assistant</span>
+        </a>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chat-history.html">AI Chat History</a></li>
+            <li><a href="pyq-history.html">PYQ Analyzer History</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li class="active"><a href="profile.html" aria-current="page">Profile</a></li>
+        </ul>
+    </aside>
+
+    <main class="main profile-main" aria-busy="true">
+        <header class="profile-page-heading">
+            <div>
+                <p class="profile-eyebrow">YOUR ACCOUNT</p>
+                <h1>My profile</h1>
+                <p class="profile-subtitle">Your details, all in one place.</p>
+            </div>
+            <a class="profile-back-link" href="dashboard.html">Back to dashboard</a>
+        </header>
+
+        <p class="profile-status" id="profileStatus" role="status" aria-live="polite"></p>
+
+        <div class="profile-layout">
+            <section class="profile-summary" aria-labelledby="profileName">
+                <div class="summary-cover">
+                    <span class="cover-orbit cover-orbit-one"></span>
+                    <span class="cover-orbit cover-orbit-two"></span>
+                    <span class="cover-label">AI STUDY ASSISTANT</span>
+                </div>
+                <div class="summary-content">
+                    <div class="avatar-wrap">
+                        <img id="profileAvatar" src="images/default_profile.png" alt="Profile photo">
+                    </div>
+                    <h2 id="profileName">Student</h2>
+                    <p class="profile-role" id="profileRole">Student</p>
+                    <p class="profile-bio" id="profileBio">Add a short introduction about yourself.</p>
+
+                    <div class="profile-divider"></div>
+                    <dl class="profile-details">
+                        <div>
+                            <dt>Email address</dt>
+                            <dd id="profileEmail">Loading…</dd>
+                        </div>
+                        <div>
+                            <dt>Phone number</dt>
+                            <dd id="profilePhone">Not added</dd>
+                        </div>
+                        <div>
+                            <dt>Member since</dt>
+                            <dd id="profileJoined">—</dd>
+                        </div>
+                    </dl>
+
+                    <div class="summary-actions">
+                        <button class="edit-profile-button" id="editProfileButton" type="button" disabled>
+                            <span aria-hidden="true">✎</span> Edit profile
+                        </button>
+                        <button class="logout-button" id="logoutButton" type="button">Sign out</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="profile-edit-card" aria-labelledby="editProfileTitle">
+                <div class="edit-card-heading">
+                    <div>
+                        <p class="profile-eyebrow">PERSONAL INFORMATION</p>
+                        <h2 id="editProfileTitle">Profile details</h2>
+                    </div>
+                    <span class="private-label"><span aria-hidden="true">✓</span> Private to your account</span>
+                </div>
+
+                <section class="activity-summary" aria-labelledby="activitySummaryTitle">
+                    <h3 id="activitySummaryTitle">Your activity</h3>
+                    <div class="activity-metrics">
+                        <article class="activity-metric">
+                            <strong id="chatSessionCount">0</strong>
+                            <span>AI chat sessions</span>
+                        </article>
+                        <article class="activity-metric">
+                            <strong id="pyqAnalysisCount">0</strong>
+                            <span>PYQ analyses</span>
+                        </article>
+                        <article class="activity-metric">
+                            <strong id="reportCount">0</strong>
+                            <span>Reports generated</span>
+                        </article>
+                    </div>
+                </section>
+
+                <div class="profile-readonly" id="profileReadonly">
+                    <p>Keep your profile current so your account reflects who you are and what you study.</p>
+                    <div class="readonly-fields">
+                        <span>Full name</span>
+                        <span>Student role</span>
+                        <span>Email and contact</span>
+                        <span>Short introduction</span>
+                    </div>
+                </div>
+
+                <form class="profile-form" id="profileForm" hidden>
+                    <div class="photo-editor">
+                        <img id="photoPreview" src="images/default_profile.png" alt="Profile photo preview">
+                        <div class="photo-editor-copy">
+                            <strong>Profile photo</strong>
+                            <span>JPEG, PNG, or WebP · up to 4 MB</span>
+                            <div class="photo-actions">
+                                <label class="photo-picker" for="profilePhotoInput">Choose photo</label>
+                                <input class="visually-hidden" id="profilePhotoInput" name="avatar" type="file" accept="image/jpeg,image/png,image/webp">
+                                <button class="remove-photo-button" id="removePhotoButton" type="button" hidden>Remove</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <label for="profileNameInput">Full name
+                            <input id="profileNameInput" name="name" type="text" autocomplete="name" minlength="2" maxlength="50" required>
+                        </label>
+                        <label for="profileRoleInput">Role or course
+                            <input id="profileRoleInput" name="role" type="text" placeholder="e.g. Computer Science Student" maxlength="80" required>
+                        </label>
+                        <label for="profileEmailInput">Email address
+                            <input id="profileEmailInput" name="email" type="email" autocomplete="email" maxlength="254" required>
+                        </label>
+                        <label for="profilePhoneInput">Phone number <span class="optional-label">Optional</span>
+                            <input id="profilePhoneInput" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Add a contact number">
+                        </label>
+                        <label class="bio-field" for="profileBioInput">About me <span class="optional-label">Optional</span>
+                            <textarea id="profileBioInput" name="bio" rows="4" maxlength="500" placeholder="A few words about what you’re studying or working toward…"></textarea>
+                            <span class="character-count" id="bioCharacterCount">0 / 500</span>
+                        </label>
+                    </div>
+                    <input id="removeAvatarInput" name="remove_avatar" type="hidden" value="false">
+                    <div class="profile-form-actions">
+                        <button class="save-profile-button" id="saveProfileButton" type="submit">Save changes</button>
+                        <button class="cancel-profile-button" id="cancelProfileButton" type="button">Cancel</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Study Assistant</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo"><img src="images/logo.png" alt="AI Study Assistant"><span>Study Assistant</span></div>
+
+    <ul>
+
+        <li class="active"><a href="dashboard.html">Dashboard</a></li>
+
+        <li><a href="chat-history.html">AI Chat History</a></li>
+
+        <li><a href="pyq-history.html">PYQ Analyzer History</a></li>
+
+        <li><a href="reports.html">Reports</a></li>
+
+        <li><a href="profile.html">Profile</a></li>
+
+        <li><a href="login.html" id="logoutLink">Logout</a></li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+<header>
+
+<h2>Dashboard</h2>
+
+<a class="profile" href="profile.html" aria-label="Open profile">
+
+<img data-profile-avatar src="images/default_profile.png" alt="Profile photo" onerror="this.onerror=null; this.src='images/default_profile.png';">
+
+<span data-profile-name>User</span>
+
+</a>
+
+</header>
+
+<section class="welcome">
+
+<h1>Welcome Back 👋</h1>
+
+<p>Learn Smarter with AI</p>
+
+</section>
+
+<section class="cards">
+
+<div class="card">
+
+<h3>AI Chat Assistant</h3>
+
+<p>Solve doubts instantly.</p>
+
+<a href="chat.html">Open</a>
+
+</div>
+
+<div class="card">
+
+<h3>PYQ Analyzer</h3>
+
+<p>Analyze previous year papers.</p>
+
+<a href="pyq.html">Analyze</a>
+
+</div>
+
+<div class="card">
+
+<h3>Reports</h3>
+
+<p>View statistics and charts.</p>
+
+<a href="reports.html">View</a>
+
+</div>
+
+</section>
+
+<section class="recent">
+
+<h2>Recent Activity</h2>
+
+<ul id="recentActivityList"></ul>
+
+</section>
+
+<section class="cards stats" aria-label="Study statistics">
+
+<div class="card">
+<h3 class="counter" data-metric="chats">0</h3>
+<p>Chat Sessions</p>
+</div>
+
+<div class="card">
+<h3 class="counter" data-metric="reports">0</h3>
+<p>Reports Generated</p>
+</div>
+
+<div class="card">
+<h3 class="counter" data-metric="uploads">0</h3>
+<p>Files Analyzed</p>
+</div>
+
+<div class="card">
+<h3 class="counter" data-metric="subjects">0</h3>
+<p>Subjects Covered</p>
+</div>
+
+</section>
+
+</div>
+
+<script src="js/main.js"></script>
+
+</body>
+
+</html>

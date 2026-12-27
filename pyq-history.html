@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PYQ Analysis History</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo"><img src="images/logo.png" alt="AI Study Assistant"><span>Study Assistant</span></div>
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="chat-history.html">AI Chat History</a></li>
+            <li class="active"><a href="pyq-history.html">PYQ Analyzer History</a></li>
+            <li><a href="reports.html">Reports</a></li>
+            <li><a href="profile.html">Profile</a></li>
+        </ul>
+    </div>
+
+    <main class="main history-page">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">PYQ ANALYZER</p>
+                <h1>Analysis History</h1>
+                <p class="intro">Review the subjects and papers you have analyzed.</p>
+            </div>
+            <a class="primary-link" href="pyq.html">Analyze a paper</a>
+        </div>
+        <section class="history-list" id="pyqHistoryList" aria-live="polite"></section>
+    </main>
+    <script src="js/pyq-history.js"></script>
+</body>
+</html>

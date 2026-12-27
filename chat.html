@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Chat</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet" href="css/chat.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo"><img src="images/logo.png" alt="AI Study Assistant"><span>Study Assistant</span></div>
+
+<ul>
+
+<li><a href="dashboard.html">Dashboard</a></li>
+
+<li><a href="chat-history.html">AI Chat History</a></li>
+<li><a href="pyq-history.html">PYQ Analyzer History</a></li>
+
+<li><a href="reports.html">Reports</a></li>
+
+<li><a href="profile.html">Profile</a></li>
+
+</ul>
+
+</div>
+
+<div class="chat-container">
+
+<header>
+
+<div class="chat-title">
+<img class="assistant-mark" src="images/ai_chatbot.png" alt="AI chatbot">
+<div>
+<h2>AI Chat Assistant</h2>
+<p><span class="online-dot"></span> Ready to help with your studies</p>
+</div>
+</div>
+
+<div class="chat-actions">
+<button class="new-chat-button" type="button">New chat</button>
+<a class="history-link" href="chat-history.html">View history</a>
+</div>
+
+</header>
+
+<div class="chat-box">
+<div class="date-divider">Today, 19 Sep 2026</div>
+</div>
+
+<div class="chat-input">
+
+<div class="suggestions" aria-label="Suggested questions">
+<strong>&#10024; Suggested questions:</strong>
+<button type="button" class="suggestion">Give Define</button>
+<button type="button" class="suggestion">Quiz me</button>
+<button type="button" class="suggestion">Explain in short</button>
+<button type="button" class="suggestion">Differentiate in table</button>
+<button type="button" class="suggestion">Summarize</button>
+
+<!--<button type="button" class="refresh-suggestions" aria-label="Refresh suggestions">&#8635;</button> -->
+</div>
+
+<div class="composer">
+<div class="attachment-preview" id="attachmentPreview" aria-live="polite"></div>
+<div class="composer-row">
+<label class="attach-button" for="fileInput" title="Attach a file" aria-label="Attach a file">&#128206;</label>
+<input id="fileInput" type="file" hidden>
+<input type="text" placeholder="Ask anything about your studies..." aria-label="Message">
+<button type="button">Send <span aria-hidden="true">&#8594;</span></button>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script src="js/chat.js"></script>
+
+</body>
+
+</html>

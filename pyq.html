@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PYQ Analyzer</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<link rel="stylesheet" href="css/pyq.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo"><img src="images/logo.png" alt="AI Study Assistant"><span>Study Assistant</span></div>
+
+<ul>
+
+<li><a href="dashboard.html">Dashboard</a></li>
+
+<li><a href="chat-history.html">AI Chat History</a></li>
+
+<li><a href="pyq-history.html">PYQ Analyzer History</a></li>
+
+<li><a href="reports.html">Reports</a></li>
+
+<li><a href="profile.html">Profile</a></li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<h1>PYQ Analyzer</h1>
+
+<div class="upload-box">
+
+<h3>Upload Previous Year Question Paper</h3>
+
+<input type="file" accept="application/pdf" multiple>
+
+<div class="selected-files" aria-live="polite"></div>
+
+<button>Analyze PDF</button>
+
+</div>
+
+<div class="results">
+
+<h2>Results</h2>
+<p class="results-empty">Upload one or more PYQ papers to organize every question by similarity.</p>
+
+</div>
+
+</div>
+
+<script src="js/upload.js"></script>
+
+</body>
+
+</html>
