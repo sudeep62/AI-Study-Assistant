@@ -317,6 +317,7 @@ function renderChart(type, rows) {
 
 async function refreshAnalysis(file) {
     if (!file) return;
+    document.querySelector("#charts").hidden = true;
     setStatus("Reading CSV and extracting topics...");
     try {
         const csvText = await file.text();
@@ -335,14 +336,14 @@ async function refreshAnalysis(file) {
         const frequency = Array.isArray(data.frequency) ? data.frequency : [];
         topicAnalysisState = { rows: processedRows, frequency, metadata: data.metadata || {} };
 
-        document.querySelector("#graphOptions").hidden = false;
+        document.querySelector("#charts").hidden = false;
         setupLineSelector(processedRows);
         summarizeTopicData(processedRows);
         renderChart(document.querySelector("#chartType")?.value || "all", processedRows);
         setStatus(`${processedRows.length} question rows processed successfully from ${file.name}.`);
     } catch (error) {
         topicAnalysisState = { rows: [], frequency: [], metadata: {} };
-        document.querySelector("#graphOptions").hidden = true;
+        document.querySelector("#charts").hidden = true;
         setStatus(error.message || "Could not analyze this CSV file.", true);
     }
 }
@@ -357,21 +358,6 @@ function setupLineSelector(rows) {
     Array.from(selector.options).forEach(option => {
         option.selected = selected.includes(option.value);
     });
-}
-
-function exportCsv(filename, rows) {
-    const header = Object.keys(rows[0] || {}).filter(key => key !== "");
-    const lines = [header.join(",")];
-    rows.forEach(row => {
-        const values = header.map(key => `"${String(row[key] || "").replace(/"/g, '""')}"`);
-        lines.push(values.join(","));
-    });
-    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = filename;
-    link.click();
-    URL.revokeObjectURL(link.href);
 }
 
 function bindEvents() {
@@ -406,24 +392,6 @@ function bindEvents() {
         renderChart(document.querySelector("#chartType")?.value || "all", topicAnalysisState.rows);
     });
 
-    document.querySelector("#downloadProcessedCsv")?.addEventListener("click", () => {
-        if (!topicAnalysisState.rows.length) {
-            setStatus("Upload a CSV first before downloading.", true);
-            return;
-        }
-        const rows = topicAnalysisState.rows.map(row => ({ ...row }));
-        exportCsv("Processed_PYQ_Topics.csv", rows);
-    });
-
-    document.querySelector("#downloadFrequencyCsv")?.addEventListener("click", () => {
-        if (!topicAnalysisState.rows.length) {
-            setStatus("Upload a CSV first before downloading.", true);
-            return;
-        }
-        const rows = frequencyData(topicAnalysisState.rows).map(item => ({ Topic: item.name, Frequency: item.value }));
-        exportCsv("Topic_Frequency.csv", rows);
-    });
-
     document.querySelectorAll(".export-button").forEach(button => {
         button.addEventListener("click", () => {
             const chartType = button.dataset.export;
@@ -446,7 +414,6 @@ function bindEvents() {
 function initReportsPage() {
     maybeSetDefaultReportSubject();
     bindEvents();
-    document.querySelector("#graphOptions").hidden = true;
     ["barChart", "pieChart", "scatterChart", "lineChart"].forEach(id => {
         const canvas = document.querySelector(`#${id}`);
         if (canvas) {

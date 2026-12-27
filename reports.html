@@ -66,7 +66,7 @@
 <span>Upload CSV</span>
 <input id="csvUpload" type="file" accept=".csv,text/csv">
 </label>
-<div class="graph-options" id="graphOptions" hidden>
+<div class="graph-options" id="graphOptions">
 <span class="option-label">Choose graph type</span>
 <select id="chartType" aria-label="Chart type selector">
   <option value="all" selected>All</option>
@@ -85,19 +85,17 @@
   </select>
 </label>
 <label class="top-n-control">
-  <span>Line graph topics</span>
+  <span>Graph topics</span>
   <select id="lineTopicSelector" multiple size="5" aria-label="Topic selector for the line graph"></select>
 </label>
 <div class="action-buttons">
   <button id="generateGraphs" type="button">Refresh charts</button>
-  <button id="downloadProcessedCsv" type="button" class="secondary-button">Download processed CSV</button>
-  <button id="downloadFrequencyCsv" type="button" class="secondary-button">Download topic frequency CSV</button>
 </div>
 </div>
 </section>
 
-<div class="charts" id="charts">
-  <div class="chart chart-large">
+<div class="charts" id="charts" hidden>
+  <div class="chart chart-large" hidden>
     <div class="chart-header">
       <h3>Bar Graph</h3>
       <button type="button" class="export-button" data-export="bar">Export PNG</button>
@@ -105,7 +103,7 @@
     <canvas id="barChart"></canvas>
   </div>
 
-  <div class="chart chart-large">
+  <div class="chart chart-large" hidden>
     <div class="chart-header">
       <h3>Pie Chart</h3>
       <button type="button" class="export-button" data-export="pie">Export PNG</button>
@@ -113,7 +111,7 @@
     <canvas id="pieChart"></canvas>
   </div>
 
-  <div class="chart chart-large">
+  <div class="chart chart-large" hidden>
     <div class="chart-header">
       <h3>Scatter Plot</h3>
       <button type="button" class="export-button" data-export="point">Export PNG</button>
@@ -121,7 +119,7 @@
     <canvas id="scatterChart"></canvas>
   </div>
 
-  <div class="chart chart-large">
+  <div class="chart chart-large" hidden>
     <div class="chart-header">
       <h3>Line Graph</h3>
       <button type="button" class="export-button" data-export="line">Export PNG</button>
