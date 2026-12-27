@@ -2,8 +2,8 @@
 .profile-page-heading { align-items: flex-end; margin-bottom: 20px; }
 .profile-page-heading h1 { margin-bottom: 5px; font-size: 34px; letter-spacing: -1.2px; }
 .profile-page-heading .profile-eyebrow { margin-bottom: 8px; }
-.profile-eyebrow { color: var(--primary); font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
-.profile-subtitle { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+
+
 .profile-back-link { color: var(--primary); font-size: 12px; font-weight: 700; text-decoration: none; }
 .profile-back-link:hover { color: var(--primary-dark); }
 .profile-status { min-height: 20px; margin: 0 0 13px; color: var(--muted); font-size: 12px; }
@@ -37,8 +37,7 @@
 .edit-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
 .edit-card-heading .profile-eyebrow { margin-bottom: 7px; }
 .edit-card-heading h2 { margin: 0; font-size: 21px; letter-spacing: -.65px; }
-.private-label { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 20px; color: var(--primary); background: #edf6f2; font-size: 9px; font-weight: 700; }
-.private-label span { font-size: 10px; }
+
 .activity-summary { padding: 19px 0; border-bottom: 1px solid var(--border); }
 .activity-summary h3 { margin: 0 0 12px; color: var(--text); font-size: 14px; }
 .activity-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
