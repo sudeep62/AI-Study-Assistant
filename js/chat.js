@@ -114,7 +114,7 @@ async function sendMessage(){
 
     try{
 
-        const response = await askAI(message, attachmentFile);
+        const response = await askAI(displayMessage, attachmentFile);
         removeTyping();
         addMessage(response, "bot");
 
@@ -480,6 +480,7 @@ function copyLastResponse(){
  
 
 async function askAI(prompt, attachment=null){
+    const attachmentPayload = await serializeAttachment(attachment);
 
     const response = await fetch(`${API_BASE}/api/chat`,{
 
@@ -492,11 +493,7 @@ async function askAI(prompt, attachment=null){
         body:JSON.stringify({
             message:prompt,
             history:history.slice(-12),
-            attachment: attachment ? {
-                name:attachment.name,
-                mimeType:attachment.type || "application/octet-stream",
-                data:await fileToBase64(attachment)
-            } : null
+            attachment: attachmentPayload
         })
 
     });
@@ -507,6 +504,23 @@ async function askAI(prompt, attachment=null){
 
     return data.reply;
 
+}
+
+async function serializeAttachment(file){
+    if(!file) return null;
+
+    if(file.name.toLowerCase().endsWith(".c")){
+        return {
+            name:file.name,
+            text:await file.text()
+        };
+    }
+
+    return {
+        name:file.name,
+        mimeType:file.type || "application/octet-stream",
+        data:await fileToBase64(file)
+    };
 }
 
 async function fileToBase64(file){

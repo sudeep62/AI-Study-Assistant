@@ -114,8 +114,15 @@ def chat_contents(payload):
         )
     }]
     attachment = payload.get("attachment")
-    if attachment and attachment.get("data"):
-        parts.append(inline_file(attachment))
+    if attachment:
+        source_code = attachment.get("text")
+        if isinstance(source_code, str):
+            filename = attachment.get("name") or "attached source file"
+            parts.append({
+                "text": f"Contents of attached source file {filename}:\n{source_code}"
+            })
+        elif attachment.get("data"):
+            parts.append(inline_file(attachment))
 
     contents = []
     for item in payload.get("history", [])[-12:]:
